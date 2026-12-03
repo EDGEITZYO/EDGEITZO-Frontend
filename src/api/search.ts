@@ -42,6 +42,7 @@ export const searchChatStream = async ({
     `${import.meta.env.VITE_API_BASE_URL}/search/chat/stream`,
     {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
