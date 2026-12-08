@@ -411,7 +411,9 @@ const CitationPaperListPanel = ({
       bookmarkApi
         .removeBookmark(paperId)
         .then(() => {
-          queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+          queryClient.invalidateQueries({
+            queryKey: bookmarkKeys.savedListAll(),
+          });
           queryClient.invalidateQueries({
             queryKey: bookmarkKeys.savedFolders(),
           });
@@ -424,7 +426,7 @@ const CitationPaperListPanel = ({
   };
 
   const handleBookmarkAdded = () => {
-    queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+    queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedFolders() });
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.folders() });
     setBookmarkDialogPaperId(null);
@@ -1075,7 +1077,7 @@ const CitationPaperListPanel = ({
               isPanel
               onBookmarkChange={() => {
                 queryClient.invalidateQueries({
-                  queryKey: bookmarkKeys.savedList(),
+                  queryKey: bookmarkKeys.savedListAll(),
                 });
               }}
               showCitationGraph={false}

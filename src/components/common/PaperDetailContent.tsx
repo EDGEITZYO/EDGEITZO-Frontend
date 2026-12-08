@@ -188,7 +188,7 @@ const PaperDetailContent = ({
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.check(paperId) });
-      queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+      queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedFolders() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedTotal() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.folders() });
@@ -210,7 +210,7 @@ const PaperDetailContent = ({
 
   const handleBookmarkAdded = () => {
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.check(paperId) });
-    queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+    queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedFolders() });
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedTotal() });
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.folders() });

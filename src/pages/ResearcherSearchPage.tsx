@@ -2,8 +2,6 @@ import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Box, Typography, CircularProgress } from "@mui/material";
 import { type SxProps, type Theme } from "@mui/material/styles";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CloseIcon from "@mui/icons-material/Close";
 import TopNavBar from "../components/layout/TopNavBar";
 import ResearcherCard from "../components/researcher/ResearcherCard";
@@ -14,39 +12,7 @@ import {
 } from "../queries/useResearcherQuery";
 import { type ResearcherSortType } from "../types/researcher";
 import { UserRoundX } from "lucide-react";
-
-// ─── 페이지네이션 유틸 ───────────────────────────────────
-
-const getPaginationItems = (
-  currentPage: number,
-  totalPages: number,
-): (number | "...")[] => {
-  if (totalPages <= 5) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-
-  const items: (number | "...")[] = [];
-
-  if (currentPage <= 5) {
-    for (let i = 1; i <= Math.min(5, totalPages); i++) items.push(i);
-    if (totalPages > 5) {
-      items.push("...");
-      items.push(totalPages);
-    }
-  } else if (currentPage >= totalPages - 4) {
-    items.push(1);
-    items.push("...");
-    for (let i = totalPages - 4; i <= totalPages; i++) items.push(i);
-  } else {
-    items.push(1);
-    items.push("...");
-    for (let i = currentPage - 1; i <= currentPage + 1; i++) items.push(i);
-    items.push("...");
-    items.push(totalPages);
-  }
-
-  return items;
-};
+import Pagination from "../components/common/Pagination";
 
 // ─── 스타일 ─────────────────────────────────────────────
 
@@ -141,39 +107,6 @@ const mobileListSx: SxProps<Theme> = {
   backdropFilter: "blur(2.9px)",
 };
 
-const paginationSx: SxProps<Theme> = {
-  display: "flex",
-  padding: "0 16px",
-  alignItems: "center",
-  gap: "2px",
-};
-
-const pageNumSx = (isActive: boolean): SxProps<Theme> => ({
-  display: "flex",
-  width: "24px",
-  height: "24px",
-  flexDirection: "column",
-  justifyContent: "center",
-  color: isActive ? "primary.light" : "label.alternative",
-  textAlign: "center",
-  fontSize: "13px",
-  fontWeight: 400,
-  lineHeight: "22px",
-  letterSpacing: "-0.26px",
-  cursor: "pointer",
-});
-
-const pageArrowSx = (enabled: boolean): SxProps<Theme> => ({
-  display: "flex",
-  width: "24px",
-  height: "24px",
-  padding: "4px 6px",
-  justifyContent: "center",
-  alignItems: "center",
-  cursor: enabled ? "pointer" : "default",
-  color: enabled ? "label.alternative" : "line.normal",
-});
-
 // ─── 컴포넌트 ────────────────────────────────────────────
 
 const LoadingView = () => (
@@ -242,9 +175,6 @@ const ResearcherSearchPage = () => {
   const { data, isFetching } = useResearcherSearchQuery(query, page, sort);
   const { mutate: saveRecentSearch } = useSaveRecentResearcherSearchMutation();
 
-  const totalPages = data ? Math.ceil(data.total / 6) : 0;
-  const paginationItems = getPaginationItems(page, totalPages);
-
   const handleSortChange = (newSort: ResearcherSortType) => {
     setSearchParams({ q: query, sort: newSort, page: "1" });
   };
@@ -279,41 +209,6 @@ const ResearcherSearchPage = () => {
       ))}
     </Box>
   );
-
-  const renderPagination = () =>
-    totalPages > 1 && (
-      <Box sx={{ ...paginationSx, justifyContent: "center", width: "100%" }}>
-        <Box
-          sx={pageArrowSx(page > 1)}
-          onClick={() => page > 1 && handlePageChange(page - 1)}
-        >
-          <ChevronLeftIcon sx={{ fontSize: 16 }} />
-        </Box>
-        <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-          {paginationItems.map((item, i) =>
-            item === "..." ? (
-              <Typography key={`ellipsis-${i}`} sx={pageNumSx(false)}>
-                ...
-              </Typography>
-            ) : (
-              <Typography
-                key={item}
-                sx={pageNumSx(page === item)}
-                onClick={() => handlePageChange(item as number)}
-              >
-                {item}
-              </Typography>
-            ),
-          )}
-        </Box>
-        <Box
-          sx={pageArrowSx(page < totalPages)}
-          onClick={() => page < totalPages && handlePageChange(page + 1)}
-        >
-          <ChevronRightIcon sx={{ fontSize: 16 }} />
-        </Box>
-      </Box>
-    );
 
   if (!query) {
     navigate("/researcher");
@@ -362,7 +257,14 @@ const ResearcherSearchPage = () => {
             ) : (
               <>
                 {renderList(false)}
-                {renderPagination()}
+                {(data?.total ?? 0) > 0 && (
+                  <Pagination
+                    total={data?.total ?? 0}
+                    page={page}
+                    size={6}
+                    onPageChange={handlePageChange}
+                  />
+                )}
               </>
             )}
           </Box>
@@ -410,7 +312,14 @@ const ResearcherSearchPage = () => {
           ) : (
             <>
               {renderList(true)}
-              {renderPagination()}
+              {(data?.total ?? 0) > 0 && (
+                <Pagination
+                  total={data?.total ?? 0}
+                  page={page}
+                  size={6}
+                  onPageChange={handlePageChange}
+                />
+              )}
             </>
           )}
         </Box>

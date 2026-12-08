@@ -19,6 +19,7 @@ export const bookmarkKeys = {
   folders: () => ["bookmark-folders"] as const,
   savedFolders: () => ["saved-bookmark-folders"] as const,
   folder: (folderId: string) => ["bookmark-folder", folderId] as const,
+  savedListAll: () => ["saved-bookmarks"] as const,
   savedList: (folderId?: string, filter?: object, page?: number) =>
     ["saved-bookmarks", folderId, filter, page] as const,
   savedTotal: () => ["saved-bookmarks-total"] as const,
