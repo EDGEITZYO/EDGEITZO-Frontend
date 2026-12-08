@@ -169,7 +169,7 @@ const CoauthoredPapersPage = () => {
             ),
           });
           void queryClient.invalidateQueries({
-            queryKey: bookmarkKeys.savedList(),
+            queryKey: bookmarkKeys.savedListAll(),
           });
           void queryClient.invalidateQueries({
             queryKey: bookmarkKeys.savedFolders(),
@@ -192,7 +192,7 @@ const CoauthoredPapersPage = () => {
         paperParams,
       ),
     });
-    void queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+    void queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
     void queryClient.invalidateQueries({
       queryKey: bookmarkKeys.savedFolders(),
     });

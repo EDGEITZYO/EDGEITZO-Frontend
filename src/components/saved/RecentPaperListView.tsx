@@ -65,7 +65,7 @@ const RecentPaperListView = ({
     mutationFn: (paperId: string) => bookmarkApi.removeBookmark(paperId),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: savedKeys.all });
-      queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+      queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedFolders() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedTotal() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.check("") });
