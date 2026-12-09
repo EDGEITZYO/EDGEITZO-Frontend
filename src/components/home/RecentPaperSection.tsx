@@ -19,29 +19,36 @@ const RecentPaperSection = ({ papers }: RecentPaperSectionProps) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          paddingLeft: "16px",
+          alignSelf: "stretch",
+          pl: { xs: "8px", sm: "16px" },
+          pr: { xs: "8px", sm: 0 },
         }}
       >
         <Typography
           sx={{
-            fontSize: "24px",
-            fontWeight: 500,
-            lineHeight: "36px",
-            letterSpacing: "-0.576px",
+            display: { xs: "-webkit-box", sm: "block" },
+            WebkitBoxOrient: "vertical",
+            WebkitLineClamp: { xs: 1, sm: "unset" },
+            overflow: { xs: "hidden", sm: "visible" },
+            textOverflow: { xs: "ellipsis", sm: "clip" },
             color: "label.normal",
+            fontFamily: "Pretendard Variable",
+            fontSize: { xs: "18px", sm: "24px" },
+            fontWeight: { xs: 600, sm: 500 },
+            lineHeight: { xs: "29px", sm: "36px" },
+            letterSpacing: { xs: "-0.378px", sm: "-0.576px" },
           }}
         >
           최근 확인한 논문
         </Typography>
 
-        {/* 데스크탑/태블릿: 텍스트 + 아이콘, 모바일: 아이콘만 */}
         <Box
           onClick={() => navigate("/saved/recent")}
           sx={{
             display: "inline-flex",
             alignItems: "center",
-            gap: "4px",
-            padding: "3px 0 3px 24px",
+            gap: { xs: "10px", sm: "4px" },
+            padding: { xs: "4px", sm: "3px 0 3px 24px" },
             borderRadius: "8px",
             cursor: "pointer",
             "&:hover": { opacity: 0.7 },
