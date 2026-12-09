@@ -57,8 +57,11 @@ const RecentPaperCard = ({ data }: RecentPaperCardProps) => {
       <Box
         sx={{
           display: "flex",
-          alignItems: "center",
+          flexDirection: { xs: "column", sm: "row" },
+          justifyContent: { xs: "center", sm: "flex-start" },
+          alignItems: { xs: "flex-start", sm: "center" },
           gap: "12px",
+          alignSelf: { xs: "stretch", sm: "auto" },
         }}
       >
         {paper_type && (
@@ -76,7 +79,8 @@ const RecentPaperCard = ({ data }: RecentPaperCardProps) => {
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
-            flex: 1,
+            flex: { xs: "none", sm: 1 },
+            width: { xs: "100%", sm: "auto" },
           }}
         >
           {title}

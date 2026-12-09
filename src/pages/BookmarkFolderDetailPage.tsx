@@ -17,8 +17,7 @@ import SavedPaperCard from "../components/saved/SavedPaperCard";
 import FolderDialog from "../components/saved/FolderDialog";
 import { type BookmarkFilter, type FolderDialogState } from "../types/saved";
 import { bookmarkApi } from "../api/bookmark";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import Pagination from "../components/common/Pagination";
 import {
   useBookmarkFolderQuery,
   useBookmarkSavedListQuery,
@@ -31,39 +30,6 @@ const INITIAL_DIALOG_STATE: FolderDialogState = {
   open: false,
   mode: "delete",
   targetFolder: null,
-};
-
-// ─── 페이지네이션 유틸 ────────────────────────────────────
-
-const getPaginationItems = (
-  currentPage: number,
-  totalPages: number,
-): (number | "...")[] => {
-  if (totalPages <= 5) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-
-  const items: (number | "...")[] = [];
-
-  if (currentPage <= 5) {
-    for (let i = 1; i <= Math.min(5, totalPages); i++) items.push(i);
-    if (totalPages > 5) {
-      items.push("...");
-      items.push(totalPages);
-    }
-  } else if (currentPage >= totalPages - 4) {
-    items.push(1);
-    items.push("...");
-    for (let i = totalPages - 4; i <= totalPages; i++) items.push(i);
-  } else {
-    items.push(1);
-    items.push("...");
-    for (let i = currentPage - 1; i <= currentPage + 1; i++) items.push(i);
-    items.push("...");
-    items.push(totalPages);
-  }
-
-  return items;
 };
 
 // ─── 스타일 ──────────────────────────────────────────────
@@ -124,39 +90,6 @@ const listSx: SxProps<Theme> = {
   boxSizing: "border-box",
 };
 
-const paginationSx: SxProps<Theme> = {
-  display: "flex",
-  padding: "0 16px",
-  alignItems: "center",
-  gap: "2px",
-};
-
-const pageNumSx = (isActive: boolean): SxProps<Theme> => ({
-  display: "flex",
-  width: "24px",
-  height: "24px",
-  flexDirection: "column",
-  justifyContent: "center",
-  color: isActive ? "primary.light" : "label.alternative",
-  textAlign: "center",
-  fontSize: "13px",
-  fontWeight: 400,
-  lineHeight: "22px",
-  letterSpacing: "-0.26px",
-  cursor: "pointer",
-});
-
-const pageArrowSx = (enabled: boolean): SxProps<Theme> => ({
-  display: "flex",
-  width: "24px",
-  height: "24px",
-  padding: "4px 6px",
-  justifyContent: "center",
-  alignItems: "center",
-  cursor: enabled ? "pointer" : "default",
-  color: enabled ? "label.alternative" : "line.normal",
-});
-
 const mobileHeaderSx: SxProps<Theme> = {
   display: "flex",
   alignItems: "center",
@@ -212,17 +145,13 @@ const BookmarkFolderDetailPage = () => {
 
   const papers = bookmarkData?.items ?? [];
   const totalCount = bookmarkData?.total ?? 0;
-  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
   // 북마크 삭제
   const { mutate: removeBookmark } = useMutation({
     mutationFn: (paperId: string) => bookmarkApi.removeBookmark(paperId),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: bookmarkKeys.savedList(folderId),
-      });
-      queryClient.invalidateQueries({
-        queryKey: bookmarkKeys.savedList("all"),
+        queryKey: bookmarkKeys.savedListAll(),
       });
       queryClient.invalidateQueries({
         queryKey: bookmarkKeys.folder(folderId!),
@@ -307,8 +236,6 @@ const BookmarkFolderDetailPage = () => {
     removeBookmark(paperId);
   };
 
-  const paginationItems = getPaginationItems(page, totalPages);
-
   const folderName = folderId === "all" ? "전체 파일" : (folder?.name ?? "");
 
   if (isFolderPending && folderId !== "all") {
@@ -382,39 +309,14 @@ const BookmarkFolderDetailPage = () => {
             </Box>
           )}
 
-          {/* 페이지네이션 */}
-          {totalPages > 1 && (
-            <Box sx={{ ...paginationSx, justifyContent: "center" }}>
-              <Box
-                sx={pageArrowSx(page > 1)}
-                onClick={() => page > 1 && setPage(page - 1)}
-              >
-                <ChevronLeftIcon sx={{ fontSize: 16 }} />
-              </Box>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                {paginationItems.map((item, i) =>
-                  item === "..." ? (
-                    <Typography key={`ellipsis-${i}`} sx={pageNumSx(false)}>
-                      ...
-                    </Typography>
-                  ) : (
-                    <Typography
-                      key={item}
-                      sx={pageNumSx(page === item)}
-                      onClick={() => setPage(item as number)}
-                    >
-                      {item}
-                    </Typography>
-                  ),
-                )}
-              </Box>
-              <Box
-                sx={pageArrowSx(page < totalPages)}
-                onClick={() => page < totalPages && setPage(page + 1)}
-              >
-                <ChevronRightIcon sx={{ fontSize: 16 }} />
-              </Box>
-            </Box>
+          {/* ── 페이지네이션 ── */}
+          {totalCount > 0 && (
+            <Pagination
+              total={totalCount}
+              page={page}
+              size={PAGE_SIZE}
+              onPageChange={setPage}
+            />
           )}
         </Box>
 
@@ -490,46 +392,14 @@ const BookmarkFolderDetailPage = () => {
           </Box>
         )}
 
-        {/* 페이지네이션 */}
-        {totalPages > 1 && (
-          <Box sx={paginationSx}>
-            <Box
-              sx={pageArrowSx(page > 1)}
-              onClick={() => page > 1 && setPage(page - 1)}
-            >
-              <ChevronLeftIcon sx={{ fontSize: 16 }} />
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "4px",
-                alignSelf: "stretch",
-              }}
-            >
-              {paginationItems.map((item, i) =>
-                item === "..." ? (
-                  <Typography key={`ellipsis-${i}`} sx={pageNumSx(false)}>
-                    ...
-                  </Typography>
-                ) : (
-                  <Typography
-                    key={item}
-                    sx={pageNumSx(page === item)}
-                    onClick={() => setPage(item as number)}
-                  >
-                    {item}
-                  </Typography>
-                ),
-              )}
-            </Box>
-            <Box
-              sx={pageArrowSx(page < totalPages)}
-              onClick={() => page < totalPages && setPage(page + 1)}
-            >
-              <ChevronRightIcon sx={{ fontSize: 16 }} />
-            </Box>
-          </Box>
+        {/* ── 페이지네이션 ── */}
+        {totalCount > 0 && (
+          <Pagination
+            total={totalCount}
+            page={page}
+            size={PAGE_SIZE}
+            onPageChange={setPage}
+          />
         )}
       </Box>
 

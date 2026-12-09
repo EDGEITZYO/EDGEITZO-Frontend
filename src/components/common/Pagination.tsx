@@ -16,12 +16,8 @@ const getPaginationItems = (
   currentPage: number,
   totalPages: number,
 ): (number | "...")[] => {
-  if (totalPages <= 5) {
+  if (totalPages <= 6) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-
-  if (totalPages === 6) {
-    return currentPage <= 3 ? [1, 2, 3, 4, "...", 6] : [1, "...", 3, 4, 5, 6];
   }
 
   // 7페이지 이상

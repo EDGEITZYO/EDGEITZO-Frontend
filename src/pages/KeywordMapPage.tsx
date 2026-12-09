@@ -128,73 +128,24 @@ const KeywordMapPage = () => {
                   키워드
                 </Typography>
               </Box>
-              <Box
+              <Typography
                 sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "4px",
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  WebkitLineClamp: 1,
                   overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  color: "#3BA502",
+                  fontSize: "20px",
+                  fontWeight: 600,
+                  lineHeight: "30px",
+                  letterSpacing: "-0.42px",
+                  cursor: "default",
+                  flexShrink: 0,
                 }}
               >
-                {breadcrumbs.map((crumb, index) => {
-                  const isLast = index === breadcrumbs.length - 1;
-                  return (
-                    <Box
-                      key={crumb.nodeKey}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "4px",
-                        flexShrink: 0,
-                      }}
-                    >
-                      {index > 0 && (
-                        <Box
-                          sx={{
-                            width: "20px",
-                            height: "20px",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}
-                        >
-                          <Box
-                            sx={{
-                              width: "4px",
-                              height: "4px",
-                              borderRadius: "4px",
-                              backgroundColor: "label.normal",
-                            }}
-                          />
-                        </Box>
-                      )}
-                      <Typography
-                        onClick={
-                          !isLast
-                            ? () => handleBreadcrumbClick(crumb.nodeKey)
-                            : undefined
-                        }
-                        sx={{
-                          display: "-webkit-box",
-                          WebkitBoxOrient: "vertical",
-                          WebkitLineClamp: 1,
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          color: isLast ? "#3BA502" : "label.normal",
-                          fontSize: "20px",
-                          fontWeight: 600,
-                          lineHeight: "30px",
-                          letterSpacing: "-0.42px",
-                          cursor: isLast ? "default" : "pointer",
-                          flexShrink: 0,
-                        }}
-                      >
-                        {crumb.label}
-                      </Typography>
-                    </Box>
-                  );
-                })}
-              </Box>
+                {breadcrumbs[breadcrumbs.length - 1].label}
+              </Typography>
             </Box>
           )}
         </Box>

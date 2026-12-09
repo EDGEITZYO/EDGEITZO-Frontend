@@ -57,7 +57,7 @@ const BookmarkFolderSelectDialog = ({
     try {
       await bookmarkApi.addBookmark(paperId, folder.id);
       onBookmarkAdded();
-      queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+      queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedFolders() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedTotal() });
       queryClient.invalidateQueries({ queryKey: bookmarkKeys.folders() });

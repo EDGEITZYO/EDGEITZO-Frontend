@@ -384,7 +384,7 @@ const SearchResultPanel = ({
         .removeBookmark(paperId)
         .then(() => {
           onBookmarkToggle(paperId, false);
-          queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+          queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
           queryClient.invalidateQueries({
             queryKey: bookmarkKeys.savedFolders(),
           });
@@ -994,7 +994,7 @@ const SearchResultPanel = ({
           if (bookmarkDialogPaperId) {
             onBookmarkToggle(bookmarkDialogPaperId, true);
           }
-          queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+          queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
           queryClient.invalidateQueries({
             queryKey: bookmarkKeys.savedFolders(),
           });

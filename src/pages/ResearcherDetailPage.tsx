@@ -132,7 +132,7 @@ const ResearcherDetailPage = () => {
             queryKey: researcherKeys.papers(researcherId, paperParams),
           });
           void queryClient.invalidateQueries({
-            queryKey: bookmarkKeys.savedList(),
+            queryKey: bookmarkKeys.savedListAll(),
           });
           void queryClient.invalidateQueries({
             queryKey: bookmarkKeys.savedFolders(),
@@ -151,7 +151,7 @@ const ResearcherDetailPage = () => {
     void queryClient.invalidateQueries({
       queryKey: researcherKeys.papers(researcherId, paperParams),
     });
-    void queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+    void queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
     void queryClient.invalidateQueries({
       queryKey: bookmarkKeys.savedFolders(),
     });

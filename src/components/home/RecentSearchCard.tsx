@@ -74,8 +74,11 @@ const RecentSearchCard = ({ data }: RecentSearchCardProps) => {
       <Box
         sx={{
           display: "flex",
-          alignItems: "center",
+          flexDirection: { xs: "column", sm: "row" },
+          justifyContent: { xs: "center", sm: "flex-start" },
+          alignItems: { xs: "flex-start", sm: "center" },
           gap: "12px",
+          alignSelf: { xs: "stretch", sm: "auto" },
         }}
       >
         <SearchTypeBadge type={type} />
@@ -89,7 +92,8 @@ const RecentSearchCard = ({ data }: RecentSearchCardProps) => {
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
-            flex: 1,
+            flex: { xs: "none", sm: 1 },
+            width: { xs: "100%", sm: "auto" },
           }}
         >
           {title}

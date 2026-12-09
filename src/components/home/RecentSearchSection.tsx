@@ -28,34 +28,59 @@ const RecentSearchSection = ({ searches }: RecentSearchSectionProps) => {
       <Box
         sx={{
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          paddingLeft: "16px",
+          flexDirection: { xs: "column", sm: "row" },
+          alignItems: { xs: "flex-start", sm: "center" },
+          justifyContent: { xs: "flex-start", sm: "space-between" },
+          gap: { xs: "8px", sm: 0 },
+          paddingLeft: { xs: 0, sm: "16px" },
         }}
       >
-        <Typography
+        <Box
           sx={{
-            fontSize: "24px",
-            fontWeight: 500,
-            lineHeight: "36px",
-            letterSpacing: "-0.576px",
-            color: "label.normal",
+            display: "flex",
+            paddingLeft: { xs: "9px", sm: 0 },
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "10px",
           }}
         >
-          최근 탐색 이어하기
-        </Typography>
+          <Typography
+            sx={{
+              display: { xs: "-webkit-box", sm: "block" },
+              WebkitBoxOrient: "vertical",
+              WebkitLineClamp: { xs: 1, sm: "unset" },
+              overflow: { xs: "hidden", sm: "visible" },
+              textOverflow: { xs: "ellipsis", sm: "clip" },
+              color: "label.normal",
+              fontFamily: "Pretendard Variable",
+              fontSize: { xs: "18px", sm: "24px" },
+              fontWeight: { xs: 600, sm: 500 },
+              lineHeight: { xs: "29px", sm: "36px" },
+              letterSpacing: { xs: "-0.378px", sm: "-0.576px" },
+            }}
+          >
+            최근 탐색 이어하기
+          </Typography>
+        </Box>
 
         {/* 탭 */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: { xs: "flex-start", sm: "center" },
+            gap: "4px",
+          }}
+        >
           {TABS.map((tab) => (
             <Box
               key={tab.value}
               onClick={() => setActiveTab(tab.value)}
               sx={{
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
                 padding: "8px 13px",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "10px",
                 borderRadius: "24px",
                 backgroundColor:
                   activeTab === tab.value ? "label.normal" : "fill.normal",
@@ -68,6 +93,12 @@ const RecentSearchSection = ({ searches }: RecentSearchSectionProps) => {
             >
               <Typography
                 sx={{
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
+                  WebkitLineClamp: 1,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  fontFamily: "Pretendard Variable",
                   fontSize: "16px",
                   fontWeight: 600,
                   lineHeight: "24px",
@@ -112,9 +143,9 @@ const RecentSearchSection = ({ searches }: RecentSearchSectionProps) => {
             flexDirection: "column",
             alignItems: "flex-start",
             gap: "16px",
-            padding: "16px",
+            padding: { xs: 0, sm: "16px" },
             borderRadius: "8px",
-            backgroundColor: "background.default",
+            backgroundColor: { xs: "transparent", sm: "background.default" },
             alignSelf: "stretch",
           }}
         >

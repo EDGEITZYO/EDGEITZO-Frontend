@@ -374,7 +374,7 @@ const PaperListPanel = () => {
           queryClient.invalidateQueries({
             queryKey: keywordMapKeys.papers(panelNodeKey ?? "", paperFilter),
           });
-          queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+          queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
           queryClient.invalidateQueries({
             queryKey: bookmarkKeys.savedFolders(),
           });
@@ -390,7 +390,7 @@ const PaperListPanel = () => {
     queryClient.invalidateQueries({
       queryKey: keywordMapKeys.papers(panelNodeKey ?? "", paperFilter),
     });
-    queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedList() });
+    queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedListAll() });
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.savedFolders() });
     queryClient.invalidateQueries({ queryKey: bookmarkKeys.folders() });
     setBookmarkDialogPaperId(null);
