@@ -25,16 +25,30 @@ import ResearcherPage from "../pages/ResearcherPage";
 import ResearcherSearchPage from "../pages/ResearcherSearchPage";
 import ResearcherDetailPage from "../pages/ResearcherDetailPage";
 import CoauthoredPapersPage from "../pages/CoauthoredPapersPage";
+import FooterLayout from "../components/layout/FooterLayout";
 
 const router = createBrowserRouter([
-  // 랜딩 (로그인 상태면 /home으로)
   {
-    path: "/",
-    element: (
-      <GuestGuard>
-        <LandingPage />
-      </GuestGuard>
-    ),
+    element: <FooterLayout />,
+    children: [
+      // 랜딩 (로그인 상태면 /home으로)
+      {
+        path: "/",
+        element: (
+          <GuestGuard>
+            <LandingPage />
+          </GuestGuard>
+        ),
+      },
+      {
+        path: "/home",
+        element: (
+          <AuthGuard>
+            <HomePage />
+          </AuthGuard>
+        ),
+      },
+    ],
   },
 
   // 공개 경로 (로그인 상태면 /home으로)
@@ -102,14 +116,6 @@ const router = createBrowserRouter([
   { path: "/main", element: <OAuthCallbackPage type="existing" /> },
 
   // 보호된 경로
-  {
-    path: "/home",
-    element: (
-      <AuthGuard>
-        <HomePage />
-      </AuthGuard>
-    ),
-  },
   {
     path: "/search",
     element: (
