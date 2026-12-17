@@ -1,8 +1,9 @@
 import { useRef, useState, useLayoutEffect } from "react";
 import { Link } from "lucide-react";
-import { Avatar, Box, Typography, useMediaQuery } from "@mui/material";
+import { Box, Typography, useMediaQuery } from "@mui/material";
 import { type SxProps, type Theme } from "@mui/material/styles";
 import { type CoauthorPairSummaryResponse } from "../../types/researcher";
+import ResearcherAvatar from "../common/ResearcherAvatar";
 
 interface CoauthorSummarySectionProps {
   summary: CoauthorPairSummaryResponse;
@@ -312,7 +313,10 @@ const CoauthorSummarySection = ({ summary }: CoauthorSummarySectionProps) => {
         <Box ref={researchersInfoRef} sx={researchersInfoSx}>
           {/* 본래 연구자 */}
           <Box sx={researcherSx}>
-            <Avatar sx={{ width: 54, height: 54, bgcolor: "#D9D9D9" }} />
+            <ResearcherAvatar
+              researcherId={summary.researcher.researcher_id}
+              name={summary.researcher.name}
+            />
             <Box sx={nameInstitutionSx}>
               <Box sx={researcherChipSx}>
                 <Typography sx={nameTextSx}>
@@ -334,7 +338,10 @@ const CoauthorSummarySection = ({ summary }: CoauthorSummarySectionProps) => {
 
           {/* 공저자 */}
           <Box sx={researcherSx}>
-            <Avatar sx={{ width: 54, height: 54, bgcolor: "#D9D9D9" }} />
+            <ResearcherAvatar
+              researcherId={summary.coauthor.researcher_id}
+              name={summary.coauthor.name}
+            />
             <Box sx={nameInstitutionSx}>
               <Box sx={coauthorChipSx}>
                 <Typography sx={nameTextSx}>

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
-  Avatar,
   Box,
   Popover,
   Typography,
@@ -10,6 +9,7 @@ import {
 } from "@mui/material";
 import { type SxProps, type Theme } from "@mui/material/styles";
 import { type CoauthorItem } from "../../types/researcher";
+import ResearcherAvatar from "../common/ResearcherAvatar";
 
 interface CoauthorSectionProps {
   coauthors: CoauthorItem[];
@@ -225,7 +225,10 @@ const CoauthorCard = ({
   onClick: (e: React.MouseEvent<HTMLElement>) => void;
 }) => (
   <Box sx={sx} onClick={onClick}>
-    <Avatar sx={{ width: 54, height: 54, bgcolor: "#D9D9D9" }} />
+    <ResearcherAvatar
+      researcherId={coauthor.researcher_id}
+      name={coauthor.name}
+    />
     <Box sx={nameInstitutionSx}>
       <Typography
         variant="h5"
