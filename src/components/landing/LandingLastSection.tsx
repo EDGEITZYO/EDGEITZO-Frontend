@@ -1,73 +1,60 @@
-import { useRef, useEffect } from "react";
-import { Box, Typography, CircularProgress } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { type SxProps, type Theme } from "@mui/material/styles";
+import { useNavigate } from "react-router-dom";
 
 interface LandingLastSectionProps {
-  onGuestLogin: () => void;
-  isLoading: boolean;
   registerRef: (el: HTMLElement | null) => void;
 }
 
 const sectionSx: SxProps<Theme> = {
+  width: "100%",
   display: "flex",
-  padding: {
-    xs: "80px 16px 120px 16px",
-    sm: "80px 120px 120px 120px",
-    lg: "80px 120px 120px 120px",
-  },
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "10px",
-  alignSelf: "stretch",
-  backgroundColor: "#131419",
+  justifyContent: "center",
+  backgroundColor: "#292B33",
+  paddingTop: { xs: "calc(80 / 360 * 100vw)", sm: "80px" },
+  paddingBottom: { xs: "calc(80 / 360 * 100vw)", sm: "120px" },
+  paddingLeft: { xs: "calc(16 / 360 * 100vw)", sm: "120px", lg: 0 },
+  paddingRight: { xs: "calc(16 / 360 * 100vw)", sm: "120px", lg: 0 },
 };
 
 const contentSx: SxProps<Theme> = {
+  width: "100%",
+  maxWidth: { lg: "1200px" },
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
   gap: "24px",
-  alignSelf: "stretch",
 };
 
 const buttonSx: SxProps<Theme> = {
   display: "flex",
-  width: "188px",
+  width: { xs: "328px", sm: "371px" },
   padding: "12px 0",
   justifyContent: "center",
   alignItems: "center",
   gap: "8px",
   borderRadius: "8px",
-  backgroundColor: "#163E01",
+  backgroundColor: "#2C7C02",
   cursor: "pointer",
   "&:hover": {
-    backgroundColor: "#1f5501",
+    backgroundColor: "#029B56",
   },
 };
 
-const LandingLastSection = ({
-  onGuestLogin,
-  isLoading,
-  registerRef,
-}: LandingLastSectionProps) => {
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (sectionRef.current) {
-      registerRef(sectionRef.current);
-    }
-  }, [registerRef]);
+const LandingLastSection = ({ registerRef }: LandingLastSectionProps) => {
+  const navigate = useNavigate();
 
   return (
-    <Box ref={sectionRef} sx={sectionSx}>
-      <Box sx={contentSx}>
+    <Box component="section" sx={sectionSx}>
+      <Box ref={registerRef} sx={contentSx}>
         <Typography
           sx={{
             alignSelf: "stretch",
             color: "#FAFAFC",
             textAlign: "center",
-            fontSize: { xs: "28px", sm: "32px" },
+            fontFamily: "Pretendard Variable",
             fontWeight: 700,
+            fontSize: { xs: "28px", sm: "32px" },
             lineHeight: { xs: "42px", sm: "144%" },
             letterSpacing: { xs: "-0.728px", sm: "-0.896px" },
             whiteSpace: "pre-line",
@@ -75,22 +62,20 @@ const LandingLastSection = ({
         >
           {"생명공학 논문 탐색할 때는\n바이옴에서"}
         </Typography>
-        <Box sx={buttonSx} onClick={onGuestLogin}>
-          {isLoading ? (
-            <CircularProgress size={20} sx={{ color: "#4ACE03" }} />
-          ) : (
-            <Typography
-              sx={{
-                color: "#4ACE03",
-                fontSize: "18px",
-                fontWeight: 500,
-                lineHeight: "30px",
-                letterSpacing: "-0.378px",
-              }}
-            >
-              시작하기
-            </Typography>
-          )}
+
+        <Box sx={buttonSx} onClick={() => navigate("/login")}>
+          <Typography
+            sx={{
+              color: "#FFFFFF",
+              fontFamily: "Pretendard Variable",
+              fontWeight: 600,
+              fontSize: "18px",
+              lineHeight: "29px",
+              letterSpacing: "-0.378px",
+            }}
+          >
+            시작하기
+          </Typography>
         </Box>
       </Box>
     </Box>
