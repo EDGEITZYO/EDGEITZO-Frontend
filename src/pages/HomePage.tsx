@@ -58,7 +58,7 @@ const HomePage = () => {
           flexDirection: "column",
           alignItems: "center",
           pt: "256px",
-          pb: "64px",
+          pb: "128px",
           gap: { xs: "56px", sm: "180px" },
           minWidth: 0,
         }}
