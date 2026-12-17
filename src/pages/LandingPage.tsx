@@ -1,54 +1,18 @@
-import { useRef, useEffect, useState, useCallback } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box } from "@mui/material";
 import { useAuthStore } from "../stores/authStore";
 import { authApi } from "../api/auth";
+import { useFadeIn } from "../hooks/useFadeIn";
 import LandingHeader from "../components/landing/LandingHeader";
 import LandingSection1 from "../components/landing/LandingSection1";
 import LandingSection2 from "../components/landing/LandingSection2";
 import LandingSection3 from "../components/landing/LandingSection3";
 import LandingSection4 from "../components/landing/LandingSection4";
+import LandingSection5 from "../components/landing/LandingSection5";
 import LandingLastSection from "../components/landing/LandingLastSection";
 import useToast from "../hooks/useToast";
 import Toast from "../components/common/Toast";
-
-const useFadeIn = () => {
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const pendingRefs = useRef<HTMLElement[]>([]);
-
-  const registerRef = useCallback((el: HTMLElement | null) => {
-    if (!el) return;
-    el.classList.add("fade-in-target");
-    if (observerRef.current) {
-      observerRef.current.observe(el);
-    } else {
-      pendingRefs.current.push(el);
-    }
-  }, []);
-
-  useEffect(() => {
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("fade-in-visible");
-            observerRef.current?.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 },
-    );
-
-    pendingRefs.current.forEach((el) => {
-      observerRef.current?.observe(el);
-    });
-    pendingRefs.current = [];
-
-    return () => observerRef.current?.disconnect();
-  }, []);
-
-  return { registerRef };
-};
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -86,7 +50,6 @@ const LandingPage = () => {
       sx={{
         display: "flex",
         flexDirection: "column",
-        backgroundColor: "#0A0A0D",
         "& .fade-in-target": {
           opacity: 0,
           transform: "translateY(24px)",
@@ -98,7 +61,7 @@ const LandingPage = () => {
         },
       }}
     >
-      <LandingHeader onGuestLogin={handleGuestLogin} isLoading={isLoading} />
+      <LandingHeader />
       <LandingSection1
         onGuestLogin={handleGuestLogin}
         isLoading={isLoading}
@@ -107,11 +70,8 @@ const LandingPage = () => {
       <LandingSection2 registerRef={registerRef} />
       <LandingSection3 registerRef={registerRef} />
       <LandingSection4 registerRef={registerRef} />
-      <LandingLastSection
-        onGuestLogin={handleGuestLogin}
-        isLoading={isLoading}
-        registerRef={registerRef}
-      />
+      <LandingSection5 registerRef={registerRef} />
+      <LandingLastSection registerRef={registerRef} />
       {toastMessage && <Toast message={toastMessage} />}
     </Box>
   );

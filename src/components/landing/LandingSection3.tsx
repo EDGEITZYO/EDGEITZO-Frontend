@@ -1,140 +1,112 @@
-import { useRef, useEffect } from "react";
-import { Box, Typography, useTheme, useMediaQuery } from "@mui/material";
-import { type SxProps, type Theme } from "@mui/material/styles";
+import { Box, Typography } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material/styles";
 
 interface LandingSection3Props {
   registerRef: (el: HTMLElement | null) => void;
 }
 
 const sectionSx: SxProps<Theme> = {
-  position: "relative",
+  width: "100%",
+  display: "flex",
+  justifyContent: "center",
+  backgroundColor: "#FFFFFF",
+  paddingTop: {
+    xs: "calc(60 / 360 * 100vw)",
+    sm: "112px",
+  },
+  paddingBottom: {
+    xs: "calc(60 / 360 * 100vw)",
+    sm: "64px",
+  },
+  paddingLeft: {
+    xs: "calc(16 / 360 * 100vw)",
+    sm: "120px",
+    lg: 0,
+  },
+  paddingRight: {
+    xs: "calc(16 / 360 * 100vw)",
+    sm: "120px",
+    lg: 0,
+  },
+};
+
+const contentSx: SxProps<Theme> = {
+  width: "100%",
+  maxWidth: { lg: "1200px" },
   display: "flex",
   flexDirection: "column",
-  alignItems: "flex-end",
-  gap: { xs: "40px", sm: "60px" },
-  padding: { xs: "80px 0", sm: "80px 0" },
-  backgroundColor: "#3BA502",
-  overflow: "hidden",
+  alignItems: "center",
+  gap: { xs: "24px", sm: "32px" },
+};
+
+const iconTitleSx: SxProps<Theme> = {
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: "18px",
+  alignSelf: "stretch",
+};
+
+const titleSx: SxProps<Theme> = {
+  color: "#1E2026",
+  textAlign: "center",
+  fontFamily: "Pretendard Variable",
+  fontWeight: 700,
+  fontSize: { xs: "28px", sm: "44px" },
+  lineHeight: { xs: "42px", sm: "144%" },
+  letterSpacing: { xs: "-0.728px", sm: "-1.232px" },
+};
+
+const subtitleSx: SxProps<Theme> = {
+  color: "#73757F",
+  textAlign: "center",
+  fontFamily: "Pretendard Variable",
+  fontWeight: { xs: 400, sm: 500 },
+  fontSize: { xs: "16px", sm: "20px" },
+  lineHeight: { xs: "24px", sm: "30px" },
+  letterSpacing: { xs: "-0.336px", sm: "-0.46px" },
 };
 
 const LandingSection3 = ({ registerRef }: LandingSection3Props) => {
-  const theme = useTheme();
-  const isDesktop = useMediaQuery(theme.breakpoints.up("lg"));
-  const isTablet = useMediaQuery(theme.breakpoints.between("sm", "lg"));
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (sectionRef.current) {
-      registerRef(sectionRef.current);
-    }
-  }, [registerRef]);
-
-  const chartViewImg = isDesktop
-    ? "/landing/landing_section3_chart_view_desktop.svg"
-    : isTablet
-      ? "/landing/landing_section3_chart_view_tablet.svg"
-      : "/landing/landing_section3_chart_view_mobile.svg";
-
-  const listViewImg = isDesktop
-    ? "/landing/landing_section3_list_view_desktop.svg"
-    : isTablet
-      ? "/landing/landing_section3_list_view_tablet.svg"
-      : "/landing/landing_section3_list_view_mobile.svg";
-
   return (
-    <Box ref={sectionRef} sx={sectionSx}>
-      {/* 배경 SVG */}
-      <Box
-        component="img"
-        src="/landing/landing_section3_bg_shape.svg"
-        alt=""
-        sx={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          pointerEvents: "none",
-        }}
-      />
+    <Box component="section" sx={sectionSx}>
+      <Box ref={registerRef} sx={contentSx}>
+        <Box sx={iconTitleSx}>
+          <Box
+            component="img"
+            src="/landing/icon-section.svg"
+            alt=""
+            sx={{
+              width: { xs: "32px", sm: "52px" },
+              height: { xs: "32px", sm: "52px" },
+            }}
+          />
 
-      {/* 글자 묶음 */}
-      <Box
-        sx={{
-          display: "flex",
-          padding: { xs: "0 16px", sm: "0 15.6%", lg: "0 120px" },
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "10px",
-          alignSelf: "stretch",
-          position: "relative",
-          zIndex: 1,
-        }}
-      >
-        <Typography
-          sx={{
-            alignSelf: "stretch",
-            color: "#FAFAFC",
-            textAlign: "center",
-            fontSize: { xs: "28px", sm: "44px" },
-            fontWeight: 700,
-            lineHeight: { xs: "42px", sm: "144%" },
-            letterSpacing: { xs: "-0.728px", sm: "-1.232px" },
-            whiteSpace: isDesktop ? "normal" : "pre-line",
-          }}
-        >
-          {isDesktop
-            ? "논문 탐색하다 길을 잃을 걱정 NO!"
-            : "논문 탐색하다 길을 잃을 걱정\nNO!"}
-        </Typography>
-        <Typography
-          sx={{
-            alignSelf: "stretch",
-            color: "#FAFAFC",
-            textAlign: "center",
-            fontSize: { xs: "16px", sm: "24px" },
-            fontWeight: 400,
-            lineHeight: { xs: "24px", sm: "36px" },
-            letterSpacing: { xs: "-0.336px", sm: "-0.576px" },
-            whiteSpace: "pre-line",
-          }}
-        >
-          {"바이옴은 사용자가 탐색한 경로를\n꼬박꼬박 저장하고 분석해요"}
-        </Typography>
-      </Box>
+          {/* 모바일: 강제 줄바꿈 */}
+          <Typography sx={{ ...titleSx, display: { xs: "block", lg: "none" } }}>
+            논문 탐색하다 길을 잃을 걱정
+            <br />
+            NO!
+          </Typography>
+          {/* 데스크탑/태블릿: 자연스러운 줄바꿈 (너비에 따라 NO!가 알아서 다음 줄로) */}
+          <Typography sx={{ ...titleSx, display: { xs: "none", lg: "block" } }}>
+            논문 탐색하다 길을 잃을 걱정 NO!
+          </Typography>
 
-      {/* 이미지 묶음 */}
-      <Box
-        sx={{
-          display: "flex",
-          padding: { xs: "0 16px", sm: "0 120px", lg: "0 120px" },
-          flexDirection: { xs: "column", sm: "column", lg: "row" },
-          justifyContent: "center",
-          alignItems: { xs: "center", sm: "center", lg: "flex-start" },
-          gap: "30px",
-          alignSelf: "stretch",
-          position: "relative",
-          zIndex: 1,
-        }}
-      >
+          <Typography sx={subtitleSx}>
+            바이옴은 사용자가 탐색한 경로를
+            <br />
+            저장하고 기록해요
+          </Typography>
+        </Box>
+
         <Box
           component="img"
-          src={chartViewImg}
-          alt="키워드맵 그래프뷰"
+          src="/landing/illustration-section3.svg"
+          alt=""
           sx={{
-            width: { xs: "328px", sm: "528px", lg: "auto" },
-            height: { xs: "229px", sm: "369px", lg: "auto" },
-            flex: { lg: "1 0 0" },
-            borderRadius: "12px",
-          }}
-        />
-        <Box
-          component="img"
-          src={listViewImg}
-          alt="최근 읽은 논문 리스트뷰"
-          sx={{
-            width: { xs: "328px", sm: "528px", lg: "auto" },
-            height: { xs: "229px", sm: "369px", lg: "auto" },
-            flex: { lg: "1 0 0" },
-            borderRadius: "12px",
+            width: { xs: "180.957px", sm: "231.996px" },
+            height: { xs: "172.84px", sm: "221.59px" },
           }}
         />
       </Box>

@@ -1,12 +1,5 @@
-import { useRef, useEffect } from "react";
-import {
-  Box,
-  Typography,
-  CircularProgress,
-  useTheme,
-  useMediaQuery,
-} from "@mui/material";
-import { type SxProps, type Theme } from "@mui/material/styles";
+import { Box, Typography } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material/styles";
 
 interface LandingSection1Props {
   onGuestLogin: () => void;
@@ -15,48 +8,37 @@ interface LandingSection1Props {
 }
 
 const sectionSx: SxProps<Theme> = {
-  position: "relative",
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  height: { xs: "469px", sm: "618px" },
-  overflow: "hidden",
-  background: "linear-gradient(180deg, #0A0A0D 0%, #071500 100%)",
+  backgroundColor: "#F7F8FA",
+  paddingTop: {
+    xs: "calc(100 / 360 * 100vw)",
+    sm: "calc(144 / 768 * 100vw)",
+    lg: "170px",
+  },
+  gap: { xs: "56px", sm: "79px", lg: "82px" },
 };
 
+// 보이는 높이만큼만 자르는 클리핑 컨테이너
+const ellipseClipSx: SxProps<Theme> = {
+  position: "relative",
+  overflow: "hidden",
+  width: "100%",
+  height: { xs: "124px", sm: "228px", lg: "307px" },
+};
+
+// 실제 타원 (클리핑 박스보다 훨씬 큼, top:0으로 윗부분만 보여줌)
 const ellipseSx: SxProps<Theme> = {
   position: "absolute",
-  width: "1146.342px",
-  height: "619px",
-  borderRadius: "1146.342px",
-  background: "rgba(45, 189, 251, 0.05)",
-  filter: "blur(91.3px)",
-  bottom: { xs: "38px", sm: "187px" },
-  right: { xs: "-320.34px", sm: "-116.34px", lg: "219.66px" },
-  pointerEvents: "none",
-};
-
-const contentSx: SxProps<Theme> = {
-  position: "relative",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  zIndex: 1,
-};
-
-const buttonSx: SxProps<Theme> = {
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  gap: "8px",
-  borderRadius: "8px",
-  backgroundColor: "#3BA502",
-  cursor: "pointer",
-  width: { xs: "328px", sm: "371px" },
-  padding: "12px 0",
-  "&:hover": {
-    backgroundColor: "#2d8a01",
-  },
+  top: 0,
+  left: "50%",
+  transform: "translateX(-50%) rotate(-180deg)",
+  borderRadius: "50%",
+  backgroundColor: "#FFFFFF",
+  boxShadow: "0 0 250px 0 rgba(219, 245, 205, 0.25)",
+  width: { xs: "964.08px", sm: "1334.88px", lg: "1854px" },
+  height: { xs: "544.44px", sm: "753.84px", lg: "1047px" },
 };
 
 const LandingSection1 = ({
@@ -64,103 +46,104 @@ const LandingSection1 = ({
   isLoading,
   registerRef,
 }: LandingSection1Props) => {
-  const contentRef = useRef<HTMLDivElement | null>(null);
-
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
-  useEffect(() => {
-    if (contentRef.current) {
-      registerRef(contentRef.current);
-    }
-  }, [registerRef]);
-
   return (
-    <Box sx={sectionSx}>
-      <Box sx={ellipseSx} />
+    <Box component="section" sx={sectionSx}>
       <Box
-        component="img"
-        src={
-          isMobile
-            ? "/landing/landing_hero_illustration_mobile.svg"
-            : "/landing/landing_hero_illustration_desktop.svg"
-        }
-        alt="히어로 일러스트"
+        ref={registerRef}
         sx={{
-          width: { xs: "518px", sm: "1036px" },
-          height: { xs: "143px", sm: "286px" },
-          mt: { xs: "48px", sm: "40px" },
-          position: "relative",
-          zIndex: 1,
-        }}
-      />
-      <Box
-        ref={contentRef}
-        sx={{
-          ...contentSx,
-          mt: { xs: "20px", sm: "12px" },
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "24px",
+          width: { xs: "328px", sm: "auto" },
         }}
       >
         <Box
           sx={{
             display: "flex",
             flexDirection: "column",
-            justifyContent: "center",
             alignItems: "center",
             gap: "8px",
+            alignSelf: "stretch",
           }}
         >
           <Typography
             sx={{
-              color: "#FAFAFC",
+              color: "#0A0A0D",
               textAlign: "center",
-              fontSize: { xs: "28px", sm: "36px" },
+              fontFamily: "Pretendard Variable",
               fontWeight: 700,
-              lineHeight: { xs: "42px", sm: "144%" },
+              fontSize: { xs: "28px", sm: "36px" },
+              lineHeight: "144%",
               letterSpacing: { xs: "-0.728px", sm: "-1.008px" },
-              whiteSpace: isMobile ? "pre-line" : "normal",
+              display: { xs: "block", sm: "none" },
             }}
           >
-            {isMobile
-              ? `생명공학 논문 탐색\n시작하기`
-              : "생명공학 논문 탐색 시작하기"}
+            흩어진 연구를
+            <br />
+            하나의 생태계로
           </Typography>
           <Typography
             sx={{
-              color: "#D8DAE5",
+              color: "#0A0A0D",
               textAlign: "center",
-              fontSize: { xs: "16px", sm: "20px" },
-              fontWeight: { xs: 400, sm: 500 },
-              lineHeight: { xs: "24px", sm: "30px" },
-              letterSpacing: { xs: "-0.336px", sm: "-0.46px" },
-              whiteSpace: "pre-line",
+              fontFamily: "Pretendard Variable",
+              fontWeight: 700,
+              fontSize: { xs: "28px", sm: "36px" },
+              lineHeight: "144%",
+              letterSpacing: { xs: "-0.728px", sm: "-1.008px" },
+              display: { xs: "none", sm: "block" },
             }}
           >
-            {
-              "살아 숨 쉬는 연구 생태계 속에서\n나에게 핏한 논문을 빠르게 탐색해 보세요."
-            }
+            흩어진 연구를 하나의 생태계로
+          </Typography>
+          <Typography
+            sx={{
+              color: "#292B33",
+              textAlign: "center",
+              fontFamily: "Pretendard Variable",
+              fontWeight: { xs: 400, sm: 500 },
+              fontSize: { xs: "16px", sm: "20px" },
+              lineHeight: { xs: "24px", sm: "30px" },
+              letterSpacing: { xs: "-0.336px", sm: "-0.46px" },
+            }}
+          >
+            탐색에 빛을 더하는 BIOME
           </Typography>
         </Box>
+
         <Box
-          sx={{ ...buttonSx, mt: { xs: "32px", sm: "40px" } }}
           onClick={onGuestLogin}
+          sx={{
+            display: "flex",
+            width: { xs: "328px", sm: "371px" },
+            padding: "12px 0",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "8px",
+            borderRadius: "8px",
+            backgroundColor: "#2C7C02",
+            cursor: isLoading ? "default" : "pointer",
+            opacity: isLoading ? 0.7 : 1,
+          }}
         >
-          {isLoading ? (
-            <CircularProgress size={20} sx={{ color: "#fff" }} />
-          ) : (
-            <Typography
-              sx={{
-                color: "#fff",
-                fontSize: "18px",
-                fontWeight: 500,
-                lineHeight: "30px",
-                letterSpacing: "-0.378px",
-              }}
-            >
-              게스트 로그인으로 시작
-            </Typography>
-          )}
+          <Typography
+            sx={{
+              color: "#FFFFFF",
+              fontFamily: "Pretendard Variable",
+              fontWeight: 600,
+              fontSize: "18px",
+              lineHeight: "29px",
+              letterSpacing: "-0.378px",
+            }}
+          >
+            {isLoading ? "로그인 중..." : "게스트 로그인"}
+          </Typography>
         </Box>
+      </Box>
+
+      <Box sx={ellipseClipSx}>
+        <Box sx={ellipseSx} />
       </Box>
     </Box>
   );
